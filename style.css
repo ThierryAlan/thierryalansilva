@@ -1,5 +1,4 @@
-/* ================= RESET GLOBAL ================= */
-/* Remove margens e paddings padrão e define box model */
+/* ================= RESET ================= */
 * {
   margin: 0;
   padding: 0;
@@ -7,40 +6,37 @@
   font-family: Arial, sans-serif;
 }
 
-/* ================= ESTILO BASE ================= */
-/* Define fundo, cor do texto e animação de transição entre páginas */
+/* ================= BODY ================= */
 body {
   background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
   color: white;
   opacity: 1;
-  transition: opacity 0.4s ease; /* usado para efeito de troca de página */
+  transition: opacity 0.4s ease;
 }
 
-/* Classe aplicada via JS para efeito de saída (fade out) */
+/* animação troca de página */
 body.fade-out {
   opacity: 0;
 }
 
 /* ================= CONTAINER ================= */
-/* Centraliza o conteúdo e limita largura */
 .container {
   max-width: 600px;
+  width: 90%; /* responsivo */
   margin: 60px auto;
   padding: 20px;
 }
 
 /* ================= MENU ================= */
-/* Menu horizontal com espaçamento entre links */
 .menu {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around; /* melhor alinhamento */
   background: #111;
   padding: 12px;
   border-radius: 10px;
   margin-bottom: 20px;
 }
 
-/* Links do menu */
 .menu a {
   color: white;
   text-decoration: none;
@@ -48,46 +44,45 @@ body.fade-out {
   transition: 0.3s;
 }
 
-/* Efeito ao passar o mouse */
 .menu a:hover {
   background: #00ff88;
   color: black;
   border-radius: 6px;
 }
 
-/* ================= CAIXA DE CONTEÚDO ================= */
-/* Área principal onde ficam textos/formulários */
+/* ================= BOX ================= */
 .box {
   background: #111;
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 0 20px rgba(0,0,0,0.5);
-  animation: fadeUp 0.6s ease; /* animação ao carregar */
+  animation: fadeUp 0.6s ease;
+  transition: 0.3s;
 }
 
-/* Títulos dentro da caixa */
+/* efeito moderno */
+.box:hover {
+  transform: translateY(-5px);
+}
+
 .box h2 {
   margin-bottom: 15px;
 }
 
-/* ================= FORMULÁRIO ================= */
-/* Organiza os campos em coluna */
+/* ================= FORM ================= */
 form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Campos de entrada */
-input,
-textarea {
+input, textarea {
   padding: 10px;
   border-radius: 6px;
   border: none;
   outline: none;
 }
 
-/* Botão */
 button {
   padding: 10px;
   border: none;
@@ -99,18 +94,17 @@ button {
   transition: 0.3s;
 }
 
-/* Efeito hover no botão */
 button:hover {
   opacity: 0.8;
 }
 
-/* Mensagem de status (erro/sucesso do formulário) */
+/* mensagem do formulário */
 #status {
   margin-top: 10px;
+  font-size: 14px;
 }
 
 /* ================= ANIMAÇÕES ================= */
-/* Animação de entrada (elemento sobe e aparece) */
 @keyframes fadeUp {
   from {
     opacity: 0;
