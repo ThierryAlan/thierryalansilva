@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===== FORMULÁRIO =====
   const form = document.getElementById("formContato");
+  const status = document.getElementById("status");
 
   if (form) {
     form.addEventListener("submit", function(e) {
@@ -14,16 +15,20 @@ document.addEventListener("DOMContentLoaded", function () {
       const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!nome || !email || !mensagem) {
-        alert("Preencha todos os campos!");
+        status.textContent = "Preencha todos os campos!";
+        status.style.color = "red";
         return;
       }
 
       if (!emailValido.test(email)) {
-        alert("E-mail inválido!");
+        status.textContent = "E-mail inválido!";
+        status.style.color = "red";
         return;
       }
 
-      alert("Mensagem enviada com sucesso!");
+      status.textContent = "Mensagem enviada com sucesso!";
+      status.style.color = "lightgreen";
+
       form.reset();
     });
   }
